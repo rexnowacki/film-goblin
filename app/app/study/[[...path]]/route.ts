@@ -3,6 +3,7 @@ import { serviceRoleClient } from "@/lib/supabase/service-role";
 import {
   STUDY_BUCKET,
   STUDY_COOKIE,
+  STUDY_LOGIN_REQUIRED,
   STUDY_MAX_AGE_SECONDS,
   checkStudyLogin,
   injectBaseHref,
@@ -14,10 +15,11 @@ import {
 } from "@/lib/study/session";
 
 /**
- * Private study site (RAD 155 positioning cards) behind one shared login.
+ * Study site (RAD 155 positioning cards). The shared login is switched off by
+ * STUDY_LOGIN_REQUIRED (lib/study/session.ts) until the owner restores it.
  * Files are streamed from the private STUDY_BUCKET; the service-role client is
- * used only after the study session cookie verifies (this gate stands in for
- * requireAdmin — the bucket is not readable by anon or authenticated roles).
+ * used only to read that bucket (it is not readable by anon or authenticated
+ * roles); when the login is on, only after the study session cookie verifies.
  */
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -60,20 +62,26 @@ function notConfigured(): NextResponse {
 }
 
 export async function GET(request: NextRequest, ctx: Ctx) {
-  const env = readStudyEnv();
-  if (!env) return notConfigured();
   const { path } = await ctx.params;
-  const authed = verifyStudySession(request.cookies.get(STUDY_COOKIE)?.value, env.secret);
 
-  if (path?.length === 1 && path[0] === "login") {
-    return authed ? redirectTo(request, "/study/") : loginPage();
+  if (STUDY_LOGIN_REQUIRED) {
+    const env = readStudyEnv();
+    if (!env) return notConfigured();
+    const authed = verifyStudySession(request.cookies.get(STUDY_COOKIE)?.value, env.secret);
+
+    if (path?.length === 1 && path[0] === "login") {
+      return authed ? redirectTo(request, "/study/") : loginPage();
+    }
+    if (path?.length === 1 && path[0] === "logout") {
+      const res = redirectTo(request, "/study/login");
+      res.cookies.set(STUDY_COOKIE, "", { path: "/study", maxAge: 0 });
+      return res;
+    }
+    if (!authed) return redirectTo(request, "/study/login");
+  } else if (path?.length === 1 && (path[0] === "login" || path[0] === "logout")) {
+    // Old bookmarks to the sign-in page land on the site itself.
+    return redirectTo(request, "/study/");
   }
-  if (path?.length === 1 && path[0] === "logout") {
-    const res = redirectTo(request, "/study/login");
-    res.cookies.set(STUDY_COOKIE, "", { path: "/study", maxAge: 0 });
-    return res;
-  }
-  if (!authed) return redirectTo(request, "/study/login");
 
   const objectPath = studyObjectPath(path);
   if (!objectPath) return new NextResponse("Not found", { status: 404, headers: NOINDEX });
@@ -95,6 +103,7 @@ export async function GET(request: NextRequest, ctx: Ctx) {
 }
 
 export async function POST(request: NextRequest, ctx: Ctx) {
+  if (!STUDY_LOGIN_REQUIRED) return redirectTo(request, "/study/");
   const env = readStudyEnv();
   if (!env) return notConfigured();
   const { path } = await ctx.params;
