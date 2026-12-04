@@ -12,6 +12,13 @@ export const STUDY_BUCKET = "study-site";
 export const STUDY_COOKIE = "fg_study";
 export const STUDY_MAX_AGE_SECONDS = 60 * 60 * 24 * 30;
 
+/**
+ * Login gate switch. Off for now: the owner wants anyone with the URL to open
+ * the site. Set back to true to restore the shared-password login (the login
+ * page, cookie signing and env checks below are kept for that).
+ */
+export const STUDY_LOGIN_REQUIRED = false;
+
 export type StudyEnv = { username: string; password: string; secret: string };
 
 export function readStudyEnv(env: Record<string, string | undefined> = process.env): StudyEnv | null {
