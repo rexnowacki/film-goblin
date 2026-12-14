@@ -1,3 +1,4 @@
+import { studyVideos } from "@/lib/study/videos";
 import { NextResponse, type NextRequest } from "next/server";
 import { serviceRoleClient } from "@/lib/supabase/service-role";
 import {
@@ -63,6 +64,7 @@ function notConfigured(): NextResponse {
 
 export async function GET(request: NextRequest, ctx: Ctx) {
   const { path } = await ctx.params;
+  if (path?.[0] === "videos") return studyVideos(request, path);
 
   if (STUDY_LOGIN_REQUIRED) {
     const env = readStudyEnv();
@@ -103,10 +105,11 @@ export async function GET(request: NextRequest, ctx: Ctx) {
 }
 
 export async function POST(request: NextRequest, ctx: Ctx) {
+  const { path } = await ctx.params;
+  if (path?.[0] === "videos") return studyVideos(request, path);
   if (!STUDY_LOGIN_REQUIRED) return redirectTo(request, "/study/");
   const env = readStudyEnv();
   if (!env) return notConfigured();
-  const { path } = await ctx.params;
   if (!(path?.length === 1 && path[0] === "login")) {
     return new NextResponse("Method not allowed", { status: 405, headers: NOINDEX });
   }
