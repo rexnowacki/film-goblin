@@ -6,6 +6,7 @@ import { renderCopyText, PitSeal } from "./activity/systemEventParts";
 import { getPitKicker, getPitPriceVars, type PitTier } from "@/lib/feed-events/tier";
 import { resolvePitTiers } from "@/lib/feed-events/pitCadence";
 import type { LandingFeedRow, LandingFilm } from "@/lib/queries/landing";
+import { posterSrc } from "@/lib/poster-src";
 
 // Pre-login landing page feed card. Static server-rendered snapshot of real
 // site activity (cached 5 min upstream) — timestamps are as-of cache time.
@@ -38,7 +39,7 @@ function Thumb({ film, pit = false }: { film: LandingFilm | null; pit?: boolean 
     <Link href={`/film/${film.id}`} prefetch={false} style={{ marginLeft: "auto", flexShrink: 0 }}>
       {film.artwork_url ? (
         <Image
-          src={film.artwork_url}
+          src={posterSrc(film.artwork_url, 30)}
           alt={film.title}
           width={30}
           height={44}

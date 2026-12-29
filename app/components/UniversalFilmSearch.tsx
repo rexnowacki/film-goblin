@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from
 import { useRouter } from "next/navigation";
 import { searchFilmsUniversal, type FilmSearchHit } from "@/lib/actions/film-search";
 import { useCachedTypeahead } from "@/lib/hooks/useCachedTypeahead";
+import { posterSrc } from "@/lib/poster-src";
 
 export default function UniversalFilmSearch() {
   const router = useRouter();
@@ -93,7 +94,7 @@ export default function UniversalFilmSearch() {
             results.map(f => (
               <button key={f.id} type="button" className="feed-search-item" onClick={() => goToFilm(f.id)}>
                 {f.artwork_url ? (
-                  <img src={f.artwork_url} alt="" width={28} height={42} style={{ objectFit: "cover", border: "1px solid var(--muted)" }} />
+                  <img src={posterSrc(f.artwork_url, 28)} alt="" width={28} height={42} style={{ objectFit: "cover", border: "1px solid var(--muted)" }} />
                 ) : (
                   <div style={{ width: 28, height: 42, background: "var(--void-2)" }} />
                 )}

@@ -9,6 +9,7 @@ const WatchModal = dynamic(() => import("@/components/WatchModal"));
 import { editWatch, deleteWatch } from "@/lib/actions/watched";
 import { useToast } from "@/components/ToastProvider";
 import type { DiaryRow as DiaryRowData } from "@/lib/queries/watched";
+import { posterSrc } from "@/lib/poster-src";
 
 interface Props {
   row: DiaryRowData;
@@ -52,7 +53,7 @@ export default function DiaryRow({ row }: Props) {
           style={{ flexShrink: 0 }}
         >
           <Image
-            src={row.film.artwork_url}
+            src={posterSrc(row.film.artwork_url, 50)}
             alt={row.film.title}
             width={50}
             height={75}

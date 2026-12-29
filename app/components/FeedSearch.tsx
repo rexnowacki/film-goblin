@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Avatar from "@/components/Avatar";
 import { searchFeedTargets, type FeedSearchUser, type FeedSearchFilm } from "@/lib/actions/feed-search";
 import { useCachedTypeahead } from "@/lib/hooks/useCachedTypeahead";
+import { posterSrc } from "@/lib/poster-src";
 
 interface ActiveFilter {
   kind: "actor" | "film";
@@ -68,7 +69,7 @@ export default function FeedSearch({ active }: Props) {
             <Avatar name={active.label} color="var(--accent)" size={28} url={active.avatar_url ?? null} />
           ) : (
             active.artwork_url ? (
-              <img src={active.artwork_url} alt="" width={24} height={36} style={{ objectFit: "cover", border: "1px solid var(--void)" }} />
+              <img src={posterSrc(active.artwork_url, 24)} alt="" width={24} height={36} style={{ objectFit: "cover", border: "1px solid var(--void)" }} />
             ) : null
           )}
           <span style={{ fontFamily: "var(--font-ui)", fontSize: 13, color: "var(--void)" }}>
@@ -122,7 +123,7 @@ export default function FeedSearch({ active }: Props) {
                   {films.map(f => (
                     <button key={f.id} type="button" className="feed-search-item" onClick={() => applyFilter("film", f.id)}>
                       {f.artwork_url ? (
-                        <img src={f.artwork_url} alt="" width={28} height={42} style={{ objectFit: "cover", border: "1px solid var(--muted)" }} />
+                        <img src={posterSrc(f.artwork_url, 28)} alt="" width={28} height={42} style={{ objectFit: "cover", border: "1px solid var(--muted)" }} />
                       ) : (
                         <div style={{ width: 28, height: 42, background: "var(--void-2)" }} />
                       )}

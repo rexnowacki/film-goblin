@@ -10,6 +10,7 @@ import {
   clearGoblinPickChat,
 } from "@/lib/actions/admin/goblin-pick";
 import type { GoblinPickRow } from "@/lib/queries/goblin-pick";
+import { posterSrc } from "@/lib/poster-src";
 
 interface Props {
   rows: GoblinPickRow[];
@@ -132,7 +133,7 @@ function ActivePickCard({ row }: { row: GoblinPickRow }) {
       </div>
       <div style={{ display: "flex", gap: 14, alignItems: "flex-start", marginBottom: 16 }}>
         {row.film.artwork_url && (
-          <img src={row.film.artwork_url} alt="" width={56} height={84} style={{ objectFit: "cover", border: "1px solid var(--muted)" }} />
+          <img src={posterSrc(row.film.artwork_url, 56)} alt="" width={56} height={84} style={{ objectFit: "cover", border: "1px solid var(--muted)" }} />
         )}
         <div>
           <div style={{ fontFamily: "var(--font-head)", fontSize: 18, color: "var(--bone)", marginBottom: 2 }}>
@@ -259,7 +260,7 @@ function ScheduleForm() {
         {film ? (
           <div style={{ display: "flex", gap: 10, alignItems: "center", padding: 10, border: "1px solid #444", background: "var(--void)" }}>
             {film.artwork_url && (
-              <img src={film.artwork_url} alt="" width={32} height={48} style={{ objectFit: "cover" }} />
+              <img src={posterSrc(film.artwork_url, 32)} alt="" width={32} height={48} style={{ objectFit: "cover" }} />
             )}
             <div style={{ flex: 1 }}>
               <div style={{ fontFamily: "var(--font-ui)", fontSize: 13, color: "var(--bone)" }}>{film.title}</div>
@@ -340,7 +341,7 @@ function QueuedRow({ row }: { row: GoblinPickRow }) {
   return (
     <li style={{ display: "flex", gap: 12, alignItems: "flex-start", padding: 12, border: "1px solid #2a2a2a", background: "var(--void-2)" }}>
       {row.film.artwork_url && (
-        <img src={row.film.artwork_url} alt="" width={40} height={60} style={{ objectFit: "cover", border: "1px solid var(--muted)" }} />
+        <img src={posterSrc(row.film.artwork_url, 40)} alt="" width={40} height={60} style={{ objectFit: "cover", border: "1px solid var(--muted)" }} />
       )}
       <div style={{ flex: 1, minWidth: 0 }}>
         <div className="eyebrow" style={{ color: "var(--accent)", fontSize: 9, marginBottom: 4, letterSpacing: "0.12em" }}>
@@ -428,7 +429,7 @@ function FilmSearchPicker({ onPick }: { onPick: (f: FeedSearchFilm) => void }) {
                 onClick={() => { onPick(f); setOpen(false); setQuery(""); }}
               >
                 {f.artwork_url ? (
-                  <img src={f.artwork_url} alt="" width={28} height={42} style={{ objectFit: "cover", border: "1px solid var(--muted)" }} />
+                  <img src={posterSrc(f.artwork_url, 28)} alt="" width={28} height={42} style={{ objectFit: "cover", border: "1px solid var(--muted)" }} />
                 ) : (
                   <div style={{ width: 28, height: 42, background: "var(--void-2)" }} />
                 )}

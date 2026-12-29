@@ -7,6 +7,7 @@ import { getWatchedDiary, getWatchedStats } from "@/lib/queries/watched";
 import TopNav from "@/components/TopNav";
 import BottomNav from "@/components/BottomNav";
 import DiaryRow from "./DiaryRow";
+import { posterSrc } from "@/lib/poster-src";
 
 const MONTH_NAMES = [
   "January", "February", "March", "April", "May", "June",
@@ -105,7 +106,7 @@ export default async function WatchedPage() {
                   {stats.topFilms.map((t, i) => (
                     <Link key={t.film.id} href={`/film/${t.film.id}`}>
                       <Image
-                        src={t.film.artwork_url}
+                        src={posterSrc(t.film.artwork_url, 70)}
                         alt={t.film.title}
                         width={70}
                         height={105}

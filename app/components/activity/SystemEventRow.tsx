@@ -9,6 +9,7 @@ import { renderCopyText, PitSeal } from "./systemEventParts";
 import { getPitKicker, getPitPriceVars, getPitBadges, type PitTier } from "@/lib/feed-events/tier";
 import { getPitDigestPayload } from "@/lib/feed-events/pitDigest";
 import { recordPitImpressions } from "@/lib/actions/feed-events";
+import { posterSrc } from "@/lib/poster-src";
 
 export default function SystemEventRow({
   event,
@@ -38,7 +39,7 @@ export default function SystemEventRow({
     <Link prefetch={false} href={`/film/${event.film.id}`}>
       {event.film.artwork_url ? (
         <Image
-          src={event.film.artwork_url}
+          src={posterSrc(event.film.artwork_url, 40)}
           alt={event.film.title}
           width={40}
           height={60}
@@ -69,7 +70,7 @@ export default function SystemEventRow({
                 {digest.memberFilms.map((film) => (
                   <Link key={film.id} prefetch={false} href={`/film/${film.id}`} className="pit-digest-film">
                     {film.artwork_url ? (
-                      <Image src={film.artwork_url} alt={film.title} width={32} height={48} />
+                      <Image src={posterSrc(film.artwork_url, 32)} alt={film.title} width={32} height={48} />
                     ) : (
                       <span className="pit-digest-film-fallback" aria-label={film.title} />
                     )}

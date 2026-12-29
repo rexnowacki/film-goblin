@@ -3,6 +3,7 @@ import Link from "next/link";
 import Avatar from "../Avatar";
 import ActivityFooter from "./ActivityFooter";
 import type { EnrichedActivity } from "@/lib/queries/activity";
+import { posterSrc } from "@/lib/poster-src";
 
 type Item = Extract<EnrichedActivity, { kind: "watchlist_added" }>;
 
@@ -20,7 +21,7 @@ export default function ActivityWatchlistAdded({ item }: { item: Item }) {
         <ActivityFooter item={item} />
       </div>
       <Link prefetch={false} href={`/film/${item.film.id}`}>
-        <Image src={item.film.artwork_url} alt={item.film.title} width={40} height={60} style={{ display: "block", objectFit: "cover", border: "1px solid var(--void)" }} />
+        <Image src={posterSrc(item.film.artwork_url, 40)} alt={item.film.title} width={40} height={60} style={{ display: "block", objectFit: "cover", border: "1px solid var(--void)" }} />
       </Link>
     </div>
   );

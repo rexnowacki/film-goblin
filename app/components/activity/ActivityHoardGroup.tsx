@@ -8,6 +8,7 @@ import ActivityLibraryAdded from "./ActivityLibraryAdded";
 import ActivityWatchlistAdded from "./ActivityWatchlistAdded";
 import { relativeTime } from "./relativeTime";
 import type { ActivityGroup, EnrichedActivity } from "@/lib/queries/activity";
+import { posterSrc } from "@/lib/poster-src";
 
 type WatchlistItem = Extract<EnrichedActivity, { kind: "watchlist_added" }>;
 type LibraryItem = Extract<EnrichedActivity, { kind: "library_added" }>;
@@ -60,7 +61,7 @@ export default function ActivityHoardGroup({ group }: { group: ActivityGroup }) 
         <div className="activity-group-poster-stack">
           {visiblePosters.map((item, index) => (
             <div key={item.id} style={{ position: "relative" }}>
-              <Image src={item.film.artwork_url} alt={item.film.title} width={32} height={48} />
+              <Image src={posterSrc(item.film.artwork_url, 32)} alt={item.film.title} width={32} height={48} />
               {index === visiblePosters.length - 1 && overflowCount > 0 && (
                 <span className="more-badge">+{overflowCount}</span>
               )}
