@@ -4,6 +4,7 @@ import { listFilmsForAdmin } from "@/lib/queries/admin/films";
 import TmdbTrailerBackfillButton from "./TmdbTrailerBackfillButton";
 import TmdbCastBackfillButton from "./TmdbCastBackfillButton";
 import TmdbStreamingBackfillButton from "./TmdbStreamingBackfillButton";
+import { posterSrc } from "@/lib/poster-src";
 
 export default async function AdminFilmsPage({
   searchParams,
@@ -70,7 +71,7 @@ export default async function AdminFilmsPage({
           {rows.map(f => (
             <article key={f.id} className="admin-film-row">
               {f.artwork_url ? (
-                <img src={f.artwork_url} alt="" width={52} height={78} className="admin-film-row__poster" />
+                <img src={posterSrc(f.artwork_url, 52)} alt="" width={52} height={78} className="admin-film-row__poster" />
               ) : (
                 <div className="admin-film-row__poster admin-film-row__poster--empty" />
               )}

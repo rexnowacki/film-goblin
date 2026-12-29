@@ -7,6 +7,7 @@ import {
   type BulkFilmCreateResult,
   type BulkFilmPreviewRow,
 } from "@/lib/actions/admin/bulk-films";
+import { posterSrc } from "@/lib/poster-src";
 
 const TEXTAREA_STYLE: React.CSSProperties = {
   width: "100%",
@@ -205,7 +206,7 @@ export default function BulkAddFilmsClient() {
                   aria-label={`Select line ${row.lineNumber}`}
                 />
                 {row.fields?.artwork_url ? (
-                  <img src={row.fields.artwork_url} alt="" width={48} height={72} style={{ objectFit: "cover" }} />
+                  <img src={posterSrc(row.fields.artwork_url, 48)} alt="" width={48} height={72} style={{ objectFit: "cover" }} />
                 ) : (
                   <div style={{ width: 48, height: 72, background: "var(--void-2)", border: "1px solid #333" }} />
                 )}

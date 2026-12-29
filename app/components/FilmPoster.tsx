@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { posterSrc } from "@/lib/poster-src";
 
 export interface Film {
   id: string;
@@ -29,11 +30,11 @@ interface FilmPosterProps {
 
 export default function FilmPoster({ film, size = "md", className = "", style = {}, priority = false, imageSizes }: FilmPosterProps) {
   const sizes = {
-    xs: { w: 54, h: 80, title: 10, year: 7, image: "54px" },
-    sm: { w: 88, h: 130, title: 14, year: 8, image: "88px" },
-    md: { w: 160, h: 240, title: 22, year: 11, image: "(max-width: 720px) calc((100vw - 54px) / 2), 180px" },
-    lg: { w: 240, h: 360, title: 32, year: 14, image: "(max-width: 720px) calc(100vw - 40px), 240px" },
-    xl: { w: 340, h: 510, title: 54, year: 20, image: "(max-width: 720px) min(calc(100vw - 40px), 420px), 420px" },
+    xs: { w: 54, h: 80, title: 10, year: 7, image: "54px", artWidth: 60 },
+    sm: { w: 88, h: 130, title: 14, year: 8, image: "88px", artWidth: 100 },
+    md: { w: 160, h: 240, title: 22, year: 11, image: "(max-width: 720px) calc((100vw - 54px) / 2), 180px", artWidth: 180 },
+    lg: { w: 240, h: 360, title: 32, year: 14, image: "(max-width: 720px) calc(100vw - 40px), 240px", artWidth: 335 },
+    xl: { w: 340, h: 510, title: 54, year: 20, image: "(max-width: 720px) min(calc(100vw - 40px), 420px), 420px", artWidth: 420 },
   };
   const s = sizes[size] || sizes.md;
   const bg = film.bg || "#1a1a1a";
@@ -59,7 +60,7 @@ export default function FilmPoster({ film, size = "md", className = "", style = 
     >
       {hasArt && (
         <Image
-          src={film.artwork_url!}
+          src={posterSrc(film.artwork_url!, s.artWidth)}
           alt={film.title}
           fill
           sizes={imageSizes ?? s.image}

@@ -8,6 +8,7 @@ import ActivityWatchLogged from "./ActivityWatchLogged";
 import { watchedDigestSummary } from "./activityDigestCopy";
 import { relativeTime } from "./relativeTime";
 import type { ActivityGroup, EnrichedActivity } from "@/lib/queries/activity";
+import { posterSrc } from "@/lib/poster-src";
 
 interface Props {
   group: ActivityGroup;
@@ -58,7 +59,7 @@ export default function ActivityWatchLoggedGroup({ group }: Props) {
             const isLast = idx === visiblePosters.length - 1;
             return (
               <div key={wlItem.id} style={{ position: "relative" }}>
-                <Image src={wlItem.film.artwork_url} alt={wlItem.film.title} width={32} height={48} />
+                <Image src={posterSrc(wlItem.film.artwork_url, 32)} alt={wlItem.film.title} width={32} height={48} />
                 {isLast && overflowCount > 0 && (
                   <span className="more-badge">+{overflowCount}</span>
                 )}

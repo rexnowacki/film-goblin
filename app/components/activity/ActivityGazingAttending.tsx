@@ -4,6 +4,7 @@ import Avatar from "../Avatar";
 import ActivityFooter from "./ActivityFooter";
 import { formatSummonMeta } from "@/lib/gazing/summon-meta";
 import type { EnrichedActivity } from "@/lib/queries/activity";
+import { posterSrc } from "@/lib/poster-src";
 
 type Item = Extract<EnrichedActivity, { kind: "gazing_attending" }>;
 
@@ -27,7 +28,7 @@ export default function ActivityGazingAttending({ item }: { item: Item }) {
         <ActivityFooter item={item} />
       </div>
       <Link prefetch={false} href={gazingHref}>
-        <Image src={item.film.artwork_url} alt={item.film.title} width={40} height={60} style={{ display: "block", objectFit: "cover", border: "1px solid var(--void)" }} />
+        <Image src={posterSrc(item.film.artwork_url, 40)} alt={item.film.title} width={40} height={60} style={{ display: "block", objectFit: "cover", border: "1px solid var(--void)" }} />
       </Link>
     </div>
   );

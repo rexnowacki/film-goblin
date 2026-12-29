@@ -3,6 +3,7 @@ import { checkAdminAccess } from "@/lib/auth/require-admin";
 import { serviceRoleClient } from "@/lib/supabase/service-role";
 import { redirect } from "next/navigation";
 import FilmRequestActions from "./FilmRequestActions";
+import { posterSrc } from "@/lib/poster-src";
 
 export default async function FilmRequestsPage({
   searchParams,
@@ -78,7 +79,7 @@ export default async function FilmRequestsPage({
                     }}
                   >
                     {req.artwork_url ? (
-                      <img src={req.artwork_url} alt={req.title} style={{ width: 48, height: 72, objectFit: "cover", borderRadius: 3, flexShrink: 0 }} />
+                      <img src={posterSrc(req.artwork_url, 48)} alt={req.title} style={{ width: 48, height: 72, objectFit: "cover", borderRadius: 3, flexShrink: 0 }} />
                     ) : (
                       <div style={{ width: 48, height: 72, background: "#222", borderRadius: 3, flexShrink: 0 }} />
                     )}
@@ -114,7 +115,7 @@ export default async function FilmRequestsPage({
             >
               {req.artwork_url ? (
                 <img
-                  src={req.artwork_url}
+                  src={posterSrc(req.artwork_url, 48)}
                   alt={req.title}
                   style={{ width: 48, height: 72, objectFit: "cover", borderRadius: 3, flexShrink: 0 }}
                 />
